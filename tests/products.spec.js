@@ -23,9 +23,10 @@ test('Search product - Blue Top', async ({ page }) => {
 
 
 test('Add Blue Top to cart', async ({ page }) => {
-    await page.goto('/products');
+    //await page.goto('/products');
+    await page.goto('/products', { waitUntil: 'domcontentloaded' });
     const products = new ProductsPage(page);
-    await products.addBlueTopToCart();
+    await products.addBlueTopToCart();  
     await expect(
   page.getByText('Your product has been added to cart.')).toBeVisible();
 

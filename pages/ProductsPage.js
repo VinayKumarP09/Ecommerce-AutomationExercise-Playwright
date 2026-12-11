@@ -5,6 +5,7 @@ class ProductsPage {
     this.page = page;
    this.searchInput = this.page.locator('#search_product');
    this.searchButton = this.page.locator('#submit_search');
+   this.addedToCartModal = this.page.locator('#cartModal');
    this.blueTopAddToCart = this.page.locator('a[data-product-id="1"]').first();
    this.viewCartLink = this.page.getByRole('link', { name: 'View Cart' });
    this.cartQuantity = this.page.locator('#product-1 .cart_quantity button');
@@ -20,7 +21,8 @@ class ProductsPage {
   }
   async addBlueTopToCart() {
   await this.blueTopAddToCart.click();
-  // await this.page.waitForTimeout(5000);
+  await expect(this.addedToCartModal).toBeVisible();
+  await expect(this.addedToCartModal.getByText('Your product has been added to cart.')).toBeVisible();
 }
   async goToCart() {
   await this.viewCartLink.click();

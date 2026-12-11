@@ -9,7 +9,7 @@ module.exports = defineConfig({
 use: {
   baseURL: 'https://automationexercise.com',
   browserName: 'chromium',
-  headless: false,
+  headless: true,
 },
 
 });
